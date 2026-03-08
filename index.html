@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO | Official Management System</title>
+    <meta name="description" content="NGO Management System for social welfare coordination.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Merriweather:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Official Government Palette */
+            --gov-navy: #003366;
+            --gov-blue-light: #0056b3;
+            --gov-gold: #c5a059;
+            --gov-slate: #333333;
+            --gov-white: #ffffff;
+            --gov-off-white: #f4f6f9;
+            --gov-border: #d1d9e6;
+            --text-dark: #212529;
+            --text-muted: #6c757d;
+            --transition: all 0.2s ease-in-out;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--gov-off-white);
+            color: var(--text-dark);
+            font-family: 'Roboto', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .logo {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+        }
+
+        /* Background Layout */
+        .page-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.55) saturate(1.1);
+            transition: opacity 0.8s ease-in-out;
+            opacity: 0;
+        }
+
+        /* Fallback — Indian NGO children background (Option 1) */
+        #bg-admin {
+            background: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&q=90') center/cover no-repeat;
+        }
+        #bg-volunteer {
+            background: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&q=90') center/cover no-repeat;
+        }
+
+        .bg-img.active {
+            opacity: 1;
+        }
+
+        /* Formal Overlay */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0, 51, 102, 0.4) 0%, rgba(0, 51, 102, 0.8) 100%);
+            z-index: 0;
+        }
+
+        /* Institutional Cards */
+        .formal-card {
+            position: relative;
+            z-index: 10;
+            background: var(--gov-white);
+            border-top: 5px solid var(--gov-navy);
+            border-radius: 4px;
+            padding: 40px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+            display: none;
+        }
+
+        .formal-card.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header / Logo */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--gov-navy);
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--gov-gold);
+        }
+
+        .logo {
+            font-size: 26px;
+            color: var(--gov-white);
+            letter-spacing: 1px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo span {
+            font-size: 14px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 400;
+            border-left: 1px solid var(--gov-gold);
+            padding-left: 12px;
+            margin-left: 12px;
+            opacity: 0.8;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 28px;
+            border-radius: 2px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            transition: var(--transition);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--gov-navy);
+            color: var(--gov-white);
+        }
+
+        .btn-primary:hover {
+            background: var(--gov-blue-light);
+        }
+
+        .btn-outline {
+            background: var(--gov-white);
+            border: 1px solid var(--gov-navy);
+            color: var(--gov-navy);
+        }
+
+        .btn-outline:hover {
+            background: var(--gov-off-white);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gov-slate);
+            text-transform: uppercase;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            background: var(--gov-off-white);
+            border: 1px solid var(--gov-border);
+            border-radius: 2px;
+            color: var(--text-dark);
+            font-size: 15px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--gov-navy);
+            box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+        }
+
+        /* Navigation */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--gov-white);
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+            opacity: 0.9;
+        }
+
+        .nav-link:hover {
+            opacity: 1;
+            color: var(--gov-gold);
+        }
+
+        /* Home View */
+        #home-view {
+            text-align: left;
+            max-width: 900px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        .hero-title {
+            color: var(--gov-white);
+            font-size: 56px;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero-title span {
+            color: var(--gov-gold);
+        }
+
+        .hero-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 45px;
+            max-width: 700px;
+        }
+
+        /* Dashboard View */
+        .dashboard-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            background: var(--gov-off-white);
+            position: relative;
+            z-index: 200;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--gov-navy);
+            color: var(--gov-white);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 0;
+        }
+
+        .sidebar-link {
+            padding: 15px 30px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--gov-white);
+            border-left-color: var(--gov-gold);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px 60px;
+            overflow-y: auto;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stat-box {
+            background: var(--gov-white);
+            padding: 30px;
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            border-bottom: 4px solid var(--gov-navy);
+        }
+
+        .stat-number {
+            font-size: 38px;
+            font-weight: 900;
+            color: var(--gov-navy);
+            margin-bottom: 5px;
+        }
+
+        .stat-title {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .data-table {
+            width: 100%;
+            background: var(--gov-white);
+            border-collapse: collapse;
+            box-shadow: var(--shadow);
+        }
+
+        .data-table th {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 15px 20px;
+            font-size: 12px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--gov-border);
+        }
+
+        .data-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--gov-border);
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 40px;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 15px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo" onclick="switchView('home')">
+            NGO <span>ACCESS PORTAL</span>
+        </div>
+        <nav class="nav-links" style="display: flex; align-items: center; gap: 30px;">
+            <a href="#" class="nav-link" onclick="switchView('admin-login')">ADMINISTRATION</a>
+            <a href="#" class="nav-link" onclick="switchView('volunteer-login')">VOLUNTEER SERVICES</a>
+            <a href="donor.html" style="padding: 10px 22px; background: var(--gov-gold); color: var(--gov-navy); font-weight: 700; font-size: 13px; text-decoration: none; border-radius: 2px; letter-spacing: 0.5px; text-transform: uppercase;">❤️ DONATE</a>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <div class="overlay"></div>
+        <img src="" id="bg-admin" class="bg-img" alt="Admin Background">
+        <img src="" id="bg-volunteer" class="bg-img" alt="Volunteer Background">
+
+        <!-- Home View -->
+        <div id="home-view" class="formal-card active" style="background: transparent; border: none; box-shadow: none;">
+            <h1 class="hero-title">Official Portal for <span>NGO Services</span> & Welfare</h1>
+            <p class="hero-subtitle">The centralized platform for public service coordination, administrative oversight,
+                and social welfare management. Ensuring transparency and efficiency in every mission.</p>
+            <div style="display: flex; gap: 20px;">
+                <button class="btn btn-primary" onclick="switchView('admin-login')">ADMIN ACCESS</button>
+                <button class="btn btn-outline"
+                    style="border-color: var(--gov-gold); color: var(--gov-gold); background: transparent;"
+                    onclick="switchView('volunteer-login')">VOLUNTEER PORTAL</button>
+            </div>
+        </div>
+
+        <!-- Admin Login View -->
+        <div id="admin-login-view" class="formal-card">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="color: var(--gov-navy); margin-bottom: 5px;">Administrative Login</h2>
+                <div style="width: 50px; height: 3px; background: var(--gov-gold); margin: 0 auto;"></div>
+            </div>
+            <form onsubmit="event.preventDefault(); simulateLogin('admin')">
+                <div class="form-group">
+                    <label class="form-label">Official Email</label>
+                    <input type="email" class="form-input" placeholder="admin@ngo.gov.org" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Security Key</label>
+                    <input type="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">SECURE SIGN IN</button>
+            </form>
+            <div
+                style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--gov-border); font-size: 12px; color: var(--text-muted); text-align: center;">
+                Authorized personnel only. All access is monitored and logged.
+            </div>
+        </div>
+
+        <!-- Volunteer Login View -->
+        <div id="volunteer-login-view" class="formal-card">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="color: var(--gov-navy); margin-bottom: 5px;">Volunteer Services</h2>
+                <div style="width: 50px; height: 3px; background: var(--gov-gold); margin: 0 auto;"></div>
+            </div>
+            <form onsubmit="event.preventDefault(); simulateLogin('volunteer')">
+                <div class="form-group">
+                    <label class="form-label">Volunteer ID / Email</label>
+                    <input type="text" class="form-input" placeholder="V-ID / hero@portal.org" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Passcode</label>
+                    <input type="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; background: #28a745;">ACCESS
+                    SERVICES</button>
+            </form>
+            <div
+                style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--gov-border); font-size: 12px; color: var(--text-muted); text-align: center;">
+                New to the service? <a href="#" style="color: var(--gov-navy); font-weight: 700;">Complete
+                    Application</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Indian NGO background — helping poor children (Option 1)
+        const adminImg = "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&q=90";
+        const volunteerImg = "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&q=90";
+
+        document.getElementById('bg-admin').src = adminImg;
+        document.getElementById('bg-volunteer').src = volunteerImg;
+
+        function switchView(viewId) {
+            const views = ['home-view', 'admin-login-view', 'volunteer-login-view'];
+            const bgs = ['bg-admin', 'bg-volunteer'];
+
+            // Hide all views
+            views.forEach(v => {
+                const el = document.getElementById(v);
+                if (el) {
+                    el.classList.remove('active');
+                    el.style.display = 'none';
+                }
+            });
+
+            // Hide background images by default
+            bgs.forEach(b => document.getElementById(b).classList.remove('active'));
+
+            // Show target view
+            const target = document.getElementById(viewId + '-view');
+            if (target) {
+                target.style.display = 'block';
+                setTimeout(() => target.classList.add('active'), 10);
+            }
+
+            // Handle backgrounds
+            if (viewId === 'admin-login') {
+                document.getElementById('bg-admin').classList.add('active');
+            } else if (viewId === 'volunteer-login') {
+                document.getElementById('bg-volunteer').classList.add('active');
+            } else if (viewId === 'home') {
+                document.getElementById('bg-admin').classList.add('active');
+            }
+        }
+
+        function simulateLogin(type) {
+            localStorage.setItem('userType', type);
+            location.href = 'overview.html';
+        }
+
+        // Initialize home background
+        window.onload = () => {
+            document.getElementById('bg-admin').classList.add('active');
+        };
+    </script>
+</body>
+
+</html>

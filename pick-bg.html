@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pick NGO Background</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #111; color: white; padding: 20px; }
+        h1 { margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .card { border: 3px solid transparent; cursor: pointer; border-radius: 8px; overflow: hidden; }
+        .card:hover { border-color: #c5a059; }
+        .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+        .card p { padding: 10px; background: #222; font-size: 13px; text-align: center; }
+        .code { background: #333; padding: 15px; margin-top: 30px; border-radius: 8px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <h1>🇮🇳 Pick the Background for Your NGO Portal</h1>
+    <p>Click to copy the number, then tell me which number you want! These are all Indian/children/NGO themed.</p>
+    <div class="grid">
+        <div class="card" onclick="pick(1)">
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80" alt="Option 1">
+            <p>Option 1 — Children gathering</p>
+        </div>
+        <div class="card" onclick="pick(2)">
+            <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=600&q=80" alt="Option 2">
+            <p>Option 2 — Kids study/learn</p>
+        </div>
+        <div class="card" onclick="pick(3)">
+            <img src="https://images.unsplash.com/photo-1550399105-c4db5319796a?w=600&q=80" alt="Option 3">
+            <p>Option 3 — Children in need</p>
+        </div>
+        <div class="card" onclick="pick(4)">
+            <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=600&q=80" alt="Option 4">
+            <p>Option 4 — Helping hands</p>
+        </div>
+        <div class="card" onclick="pick(5)">
+            <img src="https://images.unsplash.com/photo-1524069290683-0457abfe42c3?w=600&q=80" alt="Option 5">
+            <p>Option 5 — NGO volunteers</p>
+        </div>
+        <div class="card" onclick="pick(6)">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="Option 6">
+            <p>Option 6 — Community help</p>
+        </div>
+    </div>
+    <div class="code" id="picked">
+        👆 Click any image above and tell me the number you like!
+    </div>
+    <script>
+        function pick(n) {
+            document.getElementById('picked').innerText = `✅ You selected Option ${n} — just tell the assistant "use option ${n}" and it will be applied!`;
+        }
+    </script>
+</body>
+</html>

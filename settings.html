@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Settings | NGO Official Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard-layout.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo" style="padding: 0 30px 40px; font-size: 22px;" onclick="location.href='/'">NGO</div>
+            <nav style="display: flex; flex-direction: column;">
+                <a href="overview.html" class="sidebar-link">OVERVIEW</a>
+                <a href="welfare_reports.html" class="sidebar-link">WELFARE REPORTS</a>
+                <a href="service_roster.html" class="sidebar-link">SERVICE ROSTER</a>
+                <a href="financial_audit.html" class="sidebar-link">FINANCIAL AUDIT</a>
+                <a href="settings.html" class="sidebar-link active">SYSTEM SETTINGS</a>
+                <a href="donor.html" class="sidebar-link" style="color: var(--gov-gold); border-left-color: var(--gov-gold); margin-top: 10px;">❤️ DONATE</a>
+            </nav>
+            <div style="margin-top: auto; padding: 30px;">
+                <a href="/" class="btn btn-outline" style="width: 100%;">LOGOUT</a>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; border-bottom: 2px solid var(--gov-navy); padding-bottom: 20px;">
+                <div>
+                    <h2 style="color: var(--gov-navy); text-transform: uppercase;">SYSTEM SETTINGS</h2>
+                    <p style="color: var(--text-muted);">Institutional configuration and administrative controls.</p>
+                </div>
+                <div style="font-size: 13px; font-weight: 700; color: var(--gov-navy);">DATE: <span id="current-date">-- --- ----</span></div>
+            </div>
+
+            <div style="background: var(--gov-white); padding: 30px; box-shadow: var(--shadow); border-radius: 4px;">
+                <h3 style="margin-bottom: 25px; font-size: 18px; color: var(--gov-navy); border-left: 5px solid var(--gov-gold); padding-left: 15px;">CONFIGURATION PANEL</h3>
+                <p style="color: var(--text-muted);">Modify system parameters and security protocols.</p>
+                <div style="padding: 40px; text-align: center; border: 2px dashed var(--gov-border); color: var(--text-muted);">
+                    Settings are restricted to high-level administrative keys.
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="dashboard-common.js"></script>
+</body>
+</html>
